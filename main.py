@@ -1,21 +1,12 @@
-#!/usr/bin/env python3
-"""Write one funny, believable excuse for being late to /output/entry.txt."""
 import os
 
-ENTRY = (
-    "Sorry I'm late \u2014 my toddler hid my shoe in the fridge again, "
-    "and I spent ten minutes wondering what she knows that I don't."
-)
+LINE = "Sorry, running late — left early, hit every red light, and the same cyclist passed me three times. At this point we're carpooling."
 
-
-def main() -> None:
-    output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    directory = os.path.dirname(output)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(output, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
-
+def main():
+    out_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 if __name__ == "__main__":
     main()
